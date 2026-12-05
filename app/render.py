@@ -93,7 +93,8 @@ HELP = {
 
 
 def verdict_text(verdict: str, lang: str, reasons: list[str]) -> str:
-    title = VERDICT_TITLE.get(verdict, verdict.upper())
+    entry = VERDICT_TITLE.get(verdict, {})
+    title = entry.get(lang) or entry.get("en") or verdict.upper()
     emoji = VERDICT_EMOJI.get(verdict, "•")
     lines = [f"{emoji} <b>{escape(title)}</b>"]
     if reasons:
@@ -131,6 +132,20 @@ def settings_text(
 
 def help_text(lang: str) -> str:
     return HELP.get(lang, HELP["en"])
+
+
+def group_settings_text(
+    *,
+    enabled: bool,
+    allow_delete: bool,
+    allow_restrict: bool,
+) -> str:
+    return (
+        "<b>Group protection</b>\n"
+        f"Protection: {'ON' if enabled else 'OFF'}\n"
+        f"Delete dangerous: {'ON' if allow_delete else 'OFF'}\n"
+        f"Restrict sender: {'ON' if allow_restrict else 'OFF'}"
+    )
 
 
 def history_line(scan) -> str:

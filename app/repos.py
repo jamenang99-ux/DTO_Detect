@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Scan, User
+from app.models import GroupSettings, Scan, User
 
 LANG_NAMES = {"en": "English", "kh": "Khmer"}
 
@@ -82,3 +82,30 @@ async def recent_scans(
         .limit(limit)
     )
     return list(result.scalars().all())
+
+
+async def get_or_create_group(
+    session: AsyncSession, chat_id: int, *, language: str = "en"
+) -> GroupSettings:
+    group = await session.get(GroupSettings, chat_id)
+    if group is None:
+        group = GroupSettings(chat_id=chat_id, enabled=False, language=language)
+        session.add(group)
+        await session.commit()
+        await session.refresh(group)
+    return group
+
+
+async def update_group_settings(
+    session: AsyncSession, chat_id: int, **fields
+) -> GroupSettings:
+    group = await session.get(GroupSettings, chat_id)
+    if group is None:
+        group = GroupSettings(chat_id=chat_id, enabled=False)
+        session.add(group)
+        await session.flush()
+    for key, value in fields.items():
+        setattr(group, key, value)
+    await session.commit()
+    await session.refresh(group)
+    return group

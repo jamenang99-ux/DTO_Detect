@@ -10,6 +10,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler
 from aiohttp import web
 
+from app.bot_deps import build_deps, close_deps
 from app.config import get_settings
 from app.db import ping
 from app.handlers import router
@@ -67,6 +68,7 @@ async def _polling(bot: Bot, dp: Dispatcher) -> None:
 
 async def run(settings) -> None:
     await ping()
+    deps = build_deps(settings)
     bot = Bot(
         settings.bot_token,
         default=DefaultBotProperties(
@@ -74,11 +76,15 @@ async def run(settings) -> None:
         ),
     )
     dp = build_dispatcher()
-    if settings.bot_mode == "webhook":
-        await _webhook(settings, bot, dp)
-    else:
-        await _polling(bot, dp)
-    await bot.session.close()
+    dp["deps"] = deps
+    try:
+        if settings.bot_mode == "webhook":
+            await _webhook(settings, bot, dp)
+        else:
+            await _polling(bot, dp)
+    finally:
+        await close_deps(deps)
+        await bot.session.close()
 
 
 def main() -> None:

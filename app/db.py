@@ -1,4 +1,5 @@
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
@@ -28,10 +29,12 @@ def engine():
     return _engine
 
 
-def sessionmaker() -> async_sessionmaker:
+@asynccontextmanager
+async def sessionmaker() -> AsyncIterator[AsyncSession]:
     _init()
     assert _sessionmaker is not None
-    return _sessionmaker
+    async with _sessionmaker() as session:
+        yield session
 
 
 async def get_session() -> AsyncIterator[AsyncSession]:
