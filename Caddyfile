@@ -1,0 +1,16 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Bot API webhook must be reachable publicly at this exact path.
+	handle /webhook/* {
+		reverse_proxy bot:8080
+	}
+
+	handle /health {
+		reverse_proxy bot:8080
+	}
+
+	handle {
+		reverse_proxy bot:8080
+	}
+}
