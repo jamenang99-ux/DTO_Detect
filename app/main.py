@@ -12,7 +12,7 @@ from aiohttp import web
 
 from app.bot_deps import build_deps, close_deps
 from app.config import get_settings
-from app.db import ping
+from app.db import ping, ping_redis
 from app.handlers import router
 from app.logging_conf import configure_logging
 
@@ -25,9 +25,14 @@ async def health(_: web.Request) -> web.Response:
         db = "ok"
     except Exception:  # noqa: BLE001 - never leak details to the probe
         db = "error"
-    ok = db == "ok"
+    try:
+        await ping_redis()
+        redis = "ok"
+    except Exception:  # noqa: BLE001 - never leak details to the probe
+        redis = "error"
+    ok = db == "ok" and redis == "ok"
     return web.json_response(
-        {"status": "ok" if ok else "degraded", "db": db},
+        {"status": "ok" if ok else "degraded", "db": db, "redis": redis},
         status=200 if ok else 503,
     )
 

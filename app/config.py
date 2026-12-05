@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     file_limit_bytes: int = 20 * 1024 * 1024
     http_timeout_seconds: float = 5.0
     max_redirects: int = 5
+    strip_all_query: bool = True
     log_level: str = "INFO"
     environment: str = "dev"
 

@@ -210,8 +210,8 @@ docker compose ps
 docker compose logs --tail=200 bot
 ```
 
-`/health` returns `200 {"status":"ok","db":"ok"}` or `503` when PostgreSQL is
-unreachable. The Compose healthcheck polls it every 30s and the bot restarts
+`/health` returns `200 {"status":"ok","db":"ok","redis":"ok"}` or `503` with
+the failing component set to `"error"`. The Compose healthcheck polls it every 30s and the bot restarts
 unless stopped.
 
 Structured logs are plain text with a redaction filter for `token/key/secret=`

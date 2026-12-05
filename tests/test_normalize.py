@@ -2,9 +2,26 @@ from app.normalize import normalize_url
 
 
 def test_strips_tracking_parameters_keeps_path():
-    norm = normalize_url("https://Example.COM/p?a=1&utm_source=x&fbclid=abc#frag")
+    norm = normalize_url(
+        "https://Example.COM/p?a=1&utm_source=x&fbclid=abc#frag",
+        strip_all_query=False,
+    )
     assert norm is not None
     assert norm.host == "example.com"
+    assert norm.url == "https://example.com/p?a=1"
+
+
+def test_strips_all_query_parameters_by_default():
+    norm = normalize_url("https://example.com/p?a=1&b=2&token=secret&utm_source=x")
+    assert norm is not None
+    assert norm.url == "https://example.com/p"
+
+
+def test_keeps_query_when_strip_disabled():
+    norm = normalize_url(
+        "https://example.com/p?a=1&utm_source=x", strip_all_query=False
+    )
+    assert norm is not None
     assert norm.url == "https://example.com/p?a=1"
 
 

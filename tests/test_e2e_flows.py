@@ -407,8 +407,8 @@ async def test_clean_url_private_reply_and_history():
 @pytest.mark.asyncio
 async def test_dangerous_url_private_is_not_moderated():
     async with Harness() as h:
-        h.service.urls["https://zainx.me"] = "dangerous"
-        await h.send("https://zainx.me", chat_id=PRIVATE_CHAT)
+        h.service.urls["https://malware.example"] = "dangerous"
+        await h.send("https://malware.example", chat_id=PRIVATE_CHAT)
         assert "DANGEROUS" in await h.last_text()
         assert h.rec.deleted == []
         assert h.rec.restricted == []
@@ -428,9 +428,9 @@ async def test_group_dangerous_is_deleted_warned_and_restricted_once():
             )
             await session.commit()
 
-        h.service.urls["https://zainx.me"] = "dangerous"
+        h.service.urls["https://malware.example"] = "dangerous"
         await h.send(
-            "https://zainx.me",
+            "https://malware.example",
             chat_id=GROUP_CHAT,
             chat_type="supergroup",
             user_id=GROUP_USER_ID,
@@ -483,9 +483,9 @@ async def test_group_protection_disabled_is_silent():
             )
             await session.commit()
 
-        h.service.urls["https://zainx.me"] = "dangerous"
+        h.service.urls["https://malware.example"] = "dangerous"
         await h.send(
-            "https://zainx.me",
+            "https://malware.example",
             chat_id=GROUP_CHAT,
             chat_type="supergroup",
             user_id=GROUP_USER_ID,

@@ -190,7 +190,7 @@ user_id: 987654321
     "file_system_changes": 12,
     "network_calls": 3,
     "permissions_requested": ["sms", "camera", "location"],
-    "suspicious_urls_contacted": ["https://api.malware.com/data"]
+    "suspicious_urls_contacted": ["https://api.example.com/data"]
   },
   "scan_time_ms": 4500
 }

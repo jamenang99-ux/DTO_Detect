@@ -36,6 +36,7 @@ class ScanService:
     rdap_lookup: RdapLookup | None = None
     expand: ExpandFn | None = None
     use_blocklist: bool = True
+    strip_all_query: bool = True
 
     def __post_init__(self) -> None:
         if self.rdap_lookup is None and self.http is not None:
@@ -50,7 +51,7 @@ class ScanService:
         expand = self.expand or self._http_expand
         final = await expand(norm.url)
         if final:
-            expanded = normalize_url(final)
+            expanded = normalize_url(final, strip_all_query=self.strip_all_query)
             if expanded is not None:
                 return expanded, False
         return norm, True
@@ -72,7 +73,7 @@ class ScanService:
         return [(code, {}) for code in codes]
 
     async def check_url(self, session, url: str) -> Outcome:
-        original = normalize_url(url)
+        original = normalize_url(url, strip_all_query=self.strip_all_query)
         if original is None:
             return Outcome("suspicious", ["unparseable_url"], (url or "")[:2048])
 

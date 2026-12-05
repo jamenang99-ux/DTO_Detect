@@ -40,6 +40,7 @@ def build_deps(settings: Settings) -> Deps:
         hash_provider=hash_provider,
         http=http,
         cache=cache,
+        strip_all_query=settings.strip_all_query,
     )
     return Deps(
         settings=settings,

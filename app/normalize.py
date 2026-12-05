@@ -92,7 +92,13 @@ def _registrable(host: str) -> str:
     return ".".join(labels[-2:])
 
 
-def normalize_url(raw: str) -> NormalizedUrl | None:
+def normalize_url(raw: str, strip_all_query: bool = True) -> NormalizedUrl | None:
+    """Normalize a URL.
+
+    By default every query parameter is removed before the URL is used for a
+    provider lookup or cached, so tracking/session data never leaves the
+    bot. Set strip_all_query=False to keep non-tracking parameters.
+    """
     candidate = (raw or "").strip().strip("<>")
     if not candidate:
         return None
@@ -119,7 +125,7 @@ def normalize_url(raw: str) -> NormalizedUrl | None:
 
     path = parts.path or "/"
     query = ""
-    if parts.query:
+    if parts.query and not strip_all_query:
         kept = [
             (k, v)
             for k, v in parse_qsl(parts.query, keep_blank_values=True)

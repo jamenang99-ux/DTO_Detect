@@ -46,3 +46,13 @@ async def ping() -> None:
     _init()
     async with _engine.connect() as conn:
         await conn.execute(text("SELECT 1"))
+
+
+async def ping_redis() -> None:
+    from redis.asyncio import Redis
+
+    client = Redis.from_url(get_settings().redis_url, decode_responses=True)
+    try:
+        await client.ping()
+    finally:
+        await client.aclose()

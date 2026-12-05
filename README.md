@@ -90,6 +90,9 @@ See `.env.example`. Key variables:
 - `TI_URL_PROVIDER=web_risk|safe_browsing|none`
 - `TI_HASH_PROVIDER=virustotal|none`
 - `FILE_LIMIT_BYTES` (default 20 MiB)
+- `STRIP_ALL_QUERY` (default `true`) — strips all query parameters before a
+  provider lookup and cache write so tokens/session data are not sent upstream.
+  Set to `false` only if you must scan signed URLs whose query is required.
 - `DATABASE_URL`, `REDIS_URL`
 
 Cache TTLs: clean 2h, suspicious 12h, dangerous 7d. Rate limit: 10 checks/minute
@@ -131,6 +134,27 @@ app/
 migrations/        Alembic (0001 initial schema)
 tests/             pytest suite
 ```
+
+## Safe testing
+
+Use only harmless fixtures; never upload or click real malware.
+
+- **EICAR test file** — the standard 68-byte antivirus test string. Save it as
+  `eicar.com` and send or upload it. The bot hashes uploaded files; it does not
+  scan content, so you should get `suspicious` with the "not found in threat
+  databases" reason, not `dangerous`. This verifies the download/hash path
+  without any real payload.
+
+  ```
+  X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*
+  ```
+
+- **Safe Browsing test page** — <https://testsafebrowsing.appspot.com/> is
+  Google's public page for testing the Safe Browsing API. It is safe to open and
+  is the documented target for `TI_URL_PROVIDER=safe_browsing` smoke tests.
+
+The test suite uses reserved `.example` domains and a fake provider, so no test
+contacts a real threat-intelligence service or a malicious host.
 
 ## Privacy and safety
 

@@ -17,9 +17,9 @@ def test_extracts_url_entity_with_khmer_prefix():
 def test_extracts_text_link_url():
     text = "click here"
     entity = SimpleNamespace(
-        type="text_link", offset=0, length=0, url="https://evil.tk/x"
+        type="text_link", offset=0, length=0, url="https://evil.example/x"
     )
-    assert extract_urls(text, [entity]) == ["https://evil.tk/x"]
+    assert extract_urls(text, [entity]) == ["https://evil.example/x"]
 
 
 def test_extracts_bare_url_and_trailing_punctuation():

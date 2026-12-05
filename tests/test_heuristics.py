@@ -1,7 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
 from app.heuristics import detect, levenshtein, lookalike_brand
-from app.normalize import normalize_url
+from app.normalize import NormalizedUrl, normalize_url
 
 
 def test_levenshtein_basic():
@@ -11,8 +11,16 @@ def test_levenshtein_basic():
 
 
 def test_tld_risk():
-    norm = normalize_url("http://scam.tk/login")
-    assert norm is not None
+    norm = NormalizedUrl(
+        raw="http://bad.tk/",
+        url="http://bad.tk/",
+        host="bad.tk",
+        host_unicode="bad.tk",
+        registrable="bad.tk",
+        is_ip=False,
+        has_punycode=False,
+        has_homoglyph=False,
+    )
     assert "tld_risk" in __import__("asyncio").run(detect(norm))
 
 

@@ -53,7 +53,11 @@ REASON_TEXT: dict[str, dict[str, str]] = {
     },
     "ip_literal": {
         "en": "The link points directly to an IP address.",
-        "kh": "តំណនេះនាំទៅកាន់អាសយដ្ឋាន IP ដោយផ្ទាល់។",
+        "kh": "តំណនេះនាំទចូលមើល IP ដោយផ្ទាល់។",
+    },
+    "hash_unknown": {
+        "en": "Not found in threat databases. This does not prove the file is safe.",
+        "kh": "មិនមានក្នុងមូលដ្ឋានព័ត៌មានគ្រោះថ្នាក់ទេ។ នេះមិនអានបានថាឯកសារមានសុវត្ថិភាពទេ។",
     },
     "shortener_unresolved": {
         "en": "Could not expand the shortened link, so it could not be verified.",
