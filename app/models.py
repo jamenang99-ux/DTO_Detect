@@ -7,6 +7,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Index,
+    Integer,
     String,
     func,
 )
@@ -40,7 +41,7 @@ class Scan(Base):
     __tablename__ = "scans"
     __table_args__ = (Index("ix_scans_user_created", "telegram_id", "created_at"),)
 
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     telegram_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("users.telegram_id", ondelete="CASCADE"), index=True
     )
@@ -57,7 +58,7 @@ class Scan(Base):
 class BlocklistEntry(Base):
     __tablename__ = "blocklist"
 
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     pattern: Mapped[str] = mapped_column(String(2048), unique=True, index=True)
     match_type: Mapped[str] = mapped_column(String(10))  # domain|suffix|url
     reason: Mapped[str] = mapped_column(String(255), default="")

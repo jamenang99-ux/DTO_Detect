@@ -27,7 +27,7 @@ def upgrade() -> None:
 
     op.create_table(
         "scans",
-        sa.Column("id", sa.BigInteger(), autoincrement=True, primary_key=True),
+        sa.Column("id", sa.Integer(), autoincrement=True, primary_key=True),
         sa.Column("telegram_id", sa.BigInteger(), nullable=False),
         sa.Column("kind", sa.String(5), nullable=False),
         sa.Column("subject", sa.String(2048), nullable=False),
@@ -49,7 +49,7 @@ def upgrade() -> None:
 
     op.create_table(
         "blocklist",
-        sa.Column("id", sa.BigInteger(), autoincrement=True, primary_key=True),
+        sa.Column("id", sa.Integer(), autoincrement=True, primary_key=True),
         sa.Column("pattern", sa.String(2048), nullable=False),
         sa.Column("match_type", sa.String(10), nullable=False),
         sa.Column("reason", sa.String(255), nullable=False, server_default=""),
